@@ -16,6 +16,10 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens,HasFactory, Notifiable;
+    protected $connection = 'pgsql';
+    protected $table = 'users';
+    protected $primaryKey = 'id_users';
+    public $timestamps = false;
 
     /**
      * Get the attributes that should be cast.
@@ -29,4 +33,14 @@ class User extends Authenticatable
             'password_hash' => 'hashed',
         ];
     }
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
+    }
+
+    public function getAuthPassword(): string
+    {
+        return $this->password_hash;
+    }
+
 }

@@ -1,1 +1,122 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   1. VARIABLES DE THÈME (CLAIR PAR DÉFAUT)
+   ========================================================================== */
+:root {
+  /* Fonds (Surfaces) */
+  --bg-page: #f8f6f2; /* Fond général chaleureux (crème léger) */
+  --bg-surface: #ffffff; /* Cartes, modales, formulaires, navbar */
+  --bg-surface-alt: #efeae1; /* Zones secondaires, survols légers */
+
+  /* Textes */
+  --text-main: #1f2937; /* Texte principal (gris très foncé) */
+  --text-muted: #6b7280; /* Sous-titres, descriptions secondaires */
+  --text-inverse: #ffffff; /* Texte sur bouton coloré */
+
+  /* Couleurs de marque (Café-jeux) */
+  --primary: #d97706; /* Ambre / Dé doré */
+  --primary-hover: #b45309;
+  --secondary: #2563eb; /* Bleu jeu / action secondaire */
+
+  /* Statuts métier (Jeux & Réservations) */
+  --status-available: #16a34a; /* AVAILABLE / CONFIRMED */
+  --status-warning: #d97706; /* MAINTENANCE / PENDING */
+  --status-danger: #dc2626; /* LOST / CANCELLED / REFUSED */
+
+  /* Bordures et ombres */
+  --border-color: #e5e0d8;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   2. VARIABLES DE THÈME SOMBRE (Activé via data-theme="dark" sur <html> ou <body>)
+   ========================================================================== */
+[data-theme="dark"] {
+  /* Fonds (Surfaces) */
+  --bg-page: #121417; /* Fond général sombre */
+  --bg-surface: #1e2229; /* Cartes, modales, formulaires, navbar */
+  --bg-surface-alt: #282d37; /* Zones secondaires, survols */
+
+  /* Textes */
+  --text-main: #f3f4f6; /* Texte principal clair */
+  --text-muted: #9ca3af; /* Texte secondaire adouci */
+  --text-inverse: #121417;
+
+  /* Couleurs de marque (adaptées pour garder un bon contraste) */
+  --primary: #f59e0b;
+  --primary-hover: #fbbf24;
+  --secondary: #60a5fa;
+
+  /* Statuts métier */
+  --status-available: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+
+  /* Bordures et ombres */
+  --border-color: #323844;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   3. STYLES GLOBAUX & STRUCTURE (main.contents)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Permet au footer de rester en bas et à main.contents de prendre l'espace */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.contents {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Éléments communs réutilisables dans tous vos composants */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+input,
+select,
+textarea {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}

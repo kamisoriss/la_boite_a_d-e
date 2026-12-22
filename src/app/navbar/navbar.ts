@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../service/auth';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, NgOptimizedImage],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

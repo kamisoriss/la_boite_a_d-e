@@ -1,0 +1,10 @@
+<nav class="navbar">
+  <ul>
+    @if (auth.isLoggedIn()) {
+    <span>{{ auth.currentUser()?.first_name }} {{ auth.currentUser()?.last_name }}</span>
+    <button type="button" (click)="onLogout()">Déconnexion</button>
+    } @else {
+    <li><a routerLink="/login">Connexion</a></li>
+  }
+  </ul>
+</nav>

@@ -27,6 +27,24 @@ export class Auth {
         switchMap(() => this.fetchUser()),
       );
   }
+  register(data: {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+  }) {
+    return this.http
+      .get(`${environment.apiUrl}/sanctum/csrf-cookie`, { withCredentials: true })
+      .pipe(
+        switchMap(() =>
+          this.http.post(`${environment.apiUrl}/register`, data, {
+            withCredentials: true,
+          }),
+        ),
+        switchMap(() => this.fetchUser()),
+      );
+  }
 
   // 2. Récupère l'utilisateur connecté et met à jour le Signal
   fetchUser() {

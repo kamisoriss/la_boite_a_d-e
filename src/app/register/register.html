@@ -1,1 +1,13 @@
-<p>register works!</p>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <input type="text" formControlName="first_name" placeholder="prénom" required>
+  <input type="text" formControlName="last_name" placeholder="nom">
+  <input type="email" formControlName="email" placeholder="Email" required/>
+  <input type="password" formControlName="password" placeholder="Mot De Passe" required/>
+  <input type="password" formControlName="password_confirmation" placeholder="Confirmer Mot De Passe" required>
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <button type="submit" [disabled]="registerForm.invalid">S'inscrire</button>
+</form>
+<a routerLink="/register">Se connecté</a>

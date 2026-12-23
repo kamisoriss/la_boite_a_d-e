@@ -167,7 +167,7 @@
 }
 /* Le conteneur parent direct de votre <img fill ...> */
 .logo {
-  width: 500px;
+  width: 150px;
   height: 25%;
   display: block;
   object-fit: contain;

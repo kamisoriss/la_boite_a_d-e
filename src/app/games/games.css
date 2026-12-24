@@ -1,0 +1,118 @@
+/* ==========================================================================
+   CATALOGUE DES JEUX (Grille responsive + Thème Clair/Sombre)
+   ========================================================================== */
+.catalogue {
+  width: 100%;
+}
+
+.catalogue h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 1.75rem 0;
+}
+
+/* Grille adaptative de cartes */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Carte individuelle d'un jeu */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+/* Image de couverture */
+.game-cover {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Contenu texte de la carte */
+.game-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+  gap: 0.6rem;
+}
+
+/* Badge de catégorie (Stratégie, Famille, etc.) */
+.badge-category {
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  background-color: var(--bg-surface-alt);
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.game-info h2 {
+  margin: 0.2rem 0 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Infos joueurs • durée • difficulté */
+.game-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Description du jeu */
+.game-desc {
+  margin: 0.25rem 0 0.75rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  flex: 1; /* Pousse le badge de statut tout en bas de la carte */
+}
+
+/* Badge de disponibilité tout en bas */
+.status {
+  align-self: flex-start;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status.available {
+  background-color: rgba(22, 163, 74, 0.12);
+  color: var(--status-available);
+}
+
+.status.maintenance {
+  background-color: rgba(217, 119, 6, 0.12);
+  color: var(--status-warning);
+}
+
+.status.lost {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: var(--status-danger);
+}

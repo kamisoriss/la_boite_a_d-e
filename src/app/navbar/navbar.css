@@ -107,7 +107,7 @@
 }
 
 /* Bouton Connexion (action principale) */
-.btn-login {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -120,12 +120,12 @@
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.btn-login:hover {
+.btn:hover {
   background-color: var(--primary-hover);
   color: var(--text-inverse);
 }
 
-.btn-login:active {
+.btn:active {
   transform: scale(0.98);
 }
 
@@ -149,7 +149,7 @@
 
 /* Accessibilité : contour visible lors de la navigation au clavier (Tab) */
 .nav-link:focus-visible,
-.btn-login:focus-visible,
+.btn:focus-visible,
 .btn-logout:focus-visible,
 .navbar-brand:focus-visible {
   outline: 2px solid var(--primary);

@@ -2,13 +2,14 @@
   <div class="navbar-container">
     <ul>
       <li><a routerLink="/accueil" class="navbar-brand"><img alt="logo" class="logo" ngSrc='/assets/img/logo_boite_a_dee.png'
-                                                             width="1344" height="756"/></a></li>
+                                                             width="537" height="564"/></a></li>
       @if (auth.isLoggedIn()) {
       <span class="user-badge">{{ auth.currentUser()?.first_name }} {{ auth.currentUser()?.last_name }}</span>
       <button type="button" (click)="onLogout()" class="btn-logout">Déconnexion</button>
       } @else {
-      <li><a routerLink="/login" class="btn-login">Connexion</a></li>
+      <li><a routerLink="/login" class="btn">Connexion</a></li>
     }
+      <li><a routerLink="/games" class="btn">Liste des jeux</a></li>
     </ul>
   </div>
 </nav>

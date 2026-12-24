@@ -1,0 +1,35 @@
+<section class="catalogue">
+  <h1>Liste des jeux</h1>
+
+  @if (isLoading()) {
+    <p>Chargement des jeux en cours...</p>
+  } @else {
+    <div class="games-grid">
+      @for (game of games(); track game.id) {
+        <article class="game-card">
+          <img
+            [ngSrc]="game.image_url || '/assets/img/logo_boite_a_dee.png'"
+            [alt]="game.title"
+            class="game-cover"
+            width="250"
+            height="160"/>
+
+          <div class="game-info">
+            <span class="badge-category">{{ game.category }}</span>
+            <h2>{{ game.title }}</h2>
+            <p class="game-meta">
+              {{ game.min_players }}-{{ game.max_players }} joueurs • {{ game.duration_min }} min • {{ game.difficulty }}
+            </p>
+            <p class="game-desc">{{ game.description }}</p>
+
+            <span class="status" [class]="game.status.toLowerCase()">
+              {{ game.status === 'AVAILABLE' ? 'Disponible' : 'Indisponible' }}
+            </span>
+          </div>
+        </article>
+      } @empty {
+        <p>Aucun jeu trouvé dans le catalogue.</p>
+      }
+    </div>
+  }
+</section>

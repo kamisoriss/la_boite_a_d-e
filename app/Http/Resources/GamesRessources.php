@@ -20,7 +20,7 @@ class GamesRessources extends JsonResource
     {
         return [
             'id_games' => $this->id_games,
-            'image_url'   => $this->image_url,
+            'image_url' => $this->image_url ? asset('assets/' . $this->image_url) : null,
             'title' => $this->title,
             'description' => $this->description,
             'category' => $this->category,

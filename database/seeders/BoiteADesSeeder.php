@@ -50,7 +50,7 @@ class BoiteADesSeeder extends Seeder
             [
                 'title' => 'Catan',
                 'description' => 'Colonisez une île riche en ressources et négociez avec vos adversaires.',
-                'image_url' => 'http://127.0.0',
+                'image_url' => 'catan.webp',
                 'category' => 'Stratégie',
                 'min_players' => 3,
                 'max_players' => 4,

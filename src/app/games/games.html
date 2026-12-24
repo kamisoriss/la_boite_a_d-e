@@ -1,6 +1,46 @@
 <section class="catalogue">
   <h1>Liste des jeux</h1>
+  <!-- 1. Barre de recherche et filtres (ajoutée au-dessus) -->
+  <form [formGroup]="filterForm" class="filters-bar">
+    <input
+      type="search"
+      formControlName="search"
+      placeholder="Rechercher un jeu (ex: Catan, Azul...)"
+    />
 
+    <select formControlName="category">
+      <option value="">Toutes les catégories</option>
+      <option value="Stratégie">Stratégie</option>
+      <option value="Famille">Famille</option>
+      <option value="Ambiance">Ambiance</option>
+      <option value="Coopératif">Coopératif</option>
+      <option value="Expert">Expert</option>
+    </select>
+
+    <input
+      type="number"
+      formControlName="players"
+      min="1"
+      max="20"
+      placeholder="Nb joueurs"
+    />
+
+    <select formControlName="max_duration">
+      <option [ngValue]="null">Toute durée</option>
+      <option [ngValue]="30">30 min max</option>
+      <option [ngValue]="60">1h max</option>
+      <option [ngValue]="90">1h30 max</option>
+    </select>
+
+    <label class="checkbox-filter">
+      <input type="checkbox" formControlName="onlyAvailable" />
+      Disponibles uniquement
+    </label>
+
+    <button type="button" (click)="resetFilters()">Réinitialiser</button>
+  </form>
+
+  <!-- 2. Ton affichage existant conservé à l'identique -->
   @if (isLoading()) {
     <p>Chargement des jeux en cours...</p>
   } @else {
@@ -12,7 +52,8 @@
             [alt]="game.title"
             class="game-cover"
             width="250"
-            height="160"/>
+            height="160"
+          />
 
           <div class="game-info">
             <span class="badge-category">{{ game.category }}</span>

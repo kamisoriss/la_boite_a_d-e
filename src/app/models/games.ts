@@ -1,5 +1,5 @@
 export interface Games {
-  id: number;
+  id_games: number;
   title: string;
   description: string | null;
   image_url: string | null;
@@ -10,5 +10,5 @@ export interface Games {
   difficulty: string;
   status: 'AVAILABLE' | 'MAINTENANCE' | 'LOST';
   is_available?: boolean;
-  rules_summary: string | null;
+  rule_summary: string | null;
 }

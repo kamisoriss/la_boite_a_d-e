@@ -120,3 +120,26 @@ textarea:focus {
   outline: 2px solid var(--primary);
   border-color: transparent;
 }
+
+/* Bouton lien */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  background-color: var(--primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+  color: var(--text-inverse);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}

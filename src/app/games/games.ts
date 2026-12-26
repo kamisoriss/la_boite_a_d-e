@@ -4,8 +4,9 @@ import { Games as GamesModel } from '../models/games';
 import { NgOptimizedImage } from '@angular/common';
 import { debounceTime, distinctUntilChanged, startWith, switchMap } from 'rxjs';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [NgOptimizedImage, ReactiveFormsModule],
+  imports: [NgOptimizedImage, ReactiveFormsModule, RouterLink],
   selector: 'app-games',
   styleUrl: './games.css',
   templateUrl: './games.html',

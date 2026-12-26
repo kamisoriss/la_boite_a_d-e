@@ -2,6 +2,7 @@ import { inject, Service } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Games as GamesModel } from '../models/games';
+import { map } from 'rxjs';
 
 
 export interface GameFilters {
@@ -38,4 +39,11 @@ export class Games {
 
     return this.http.get<{ data: GamesModel[] }>(`${environment.apiUrl}/api/games`, { params });
   }
+  getGameById(id: string | number) {
+    return this.getGames().pipe(
+      map((response) => response.data.find((game) => game.id_games == id))
+    );
+  }
+
+
 }

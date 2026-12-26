@@ -1,0 +1,7 @@
+@if (game(); as currentGame) {
+  <h1>{{ currentGame.title }}</h1>
+  <p>{{ currentGame.description }}</p>
+  <p>{{ currentGame.rule_summary}}</p>
+} @else {
+  <p>Chargement du jeu...</p>
+}

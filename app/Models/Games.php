@@ -48,6 +48,7 @@ class Games extends Model
             'category',
             'min_players','max_players',
             'duration_min','difficulty',
-            'status'])->get();
+            'status',
+            'rule_summary'])->get();
     }
 }

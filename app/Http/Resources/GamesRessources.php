@@ -29,6 +29,7 @@ class GamesRessources extends JsonResource
             'duration_min' => $this->duration_min,
             'difficulty' => $this->difficulty,
             'status' => $this->status,
+            'rule_summary' => $this->rule_summary
         ];
     }
 }

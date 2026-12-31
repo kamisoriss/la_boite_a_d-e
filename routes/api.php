@@ -1,21 +1,26 @@
 <?php
 
 use App\Http\Controllers\Api\GamesApiController;
+use App\Http\Controllers\Api\ReservationApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Route protégée → Accessible sur http://127.0.0
-Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
-    return $request->user()->load('role');
-});
-
-// 1. Groupe accessible à TOUS les utilisateurs connectés
+// Routes publiques
 Route::get('/games', [GamesApiController::class, 'index']);
+Route::get('/tables/availability', [ReservationApiController::class, 'availability']);
+Route::get('/tables', [ReservationApiController::class, 'tables']);
 
+// Groupe protégé accessible à TOUS les utilisateurs connectés
 Route::middleware(['auth:sanctum'])->group(function () {
-    // Vos routes clients (réservations, tables, etc.) viendront ici
-    // 2. Sous-groupe protégé uniquement pour les ADMIN
+    Route::get('/user', function (Request $request) {
+        return $request->user()->load('role');
+    });
+    Route::get('/mes-reservations', [ReservationApiController::class, 'mesreservations']);
+
+    Route::post('/reservations', [ReservationApiController::class, 'store']);
+
+    // Sous-groupe protégé uniquement pour les ADMIN
     Route::middleware(['admin'])->group(function () {
-        // Vos routes admin (ajout/modification/suppression de jeux, dashboard, etc.) viendront ici
+        //  routes admin (ajout/modification/suppression de jeux, dashboard, etc.) viendront ici
     });
 });

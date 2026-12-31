@@ -6,11 +6,12 @@
       @if (auth.isLoggedIn()) {
       <span class="user-badge">{{ auth.currentUser()?.first_name }} {{ auth.currentUser()?.last_name }}</span>
       <button type="button" (click)="onLogout()" class="btn-logout">Déconnexion</button>
+        <li><a routerLink="/espaceclient" class="btn">Espace client</a></li>
       } @else {
       <li><a routerLink="/login" class="btn">Connexion</a></li>
     }
       <li><a routerLink="/games" class="btn">Liste des jeux</a></li>
-      <li><a routerLink="/reservation" class="btn">Reservation</a></li>
+      <li><a routerLink="/table_dispo" class="btn">Disponibilité des table</a></li>
     </ul>
   </div>
 </nav>

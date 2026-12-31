@@ -1,0 +1,118 @@
+.reserver-section {
+  max-width: 550px;
+  margin: 2.5rem auto;
+  padding: 2rem 2.25rem;
+  background-color: #ffffff;
+  border: 1px solid #e2ddd5;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  font-family: inherit;
+}
+
+.reserver-section h1 {
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  font-size: 1.75rem;
+  color: #2c2a29;
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0ede8;
+}
+
+/* Bannière d'erreur (créneau déjà pris, capacité dépassée, etc.) */
+.error-banner {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.reserver-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reserver-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* Champs de saisie et liste déroulante */
+.reserver-form select,
+.reserver-form input[type="date"],
+.reserver-form input[type="time"],
+.reserver-form input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d1cdc4;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1f2937;
+  background-color: #faf9f6;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.reserver-form select:focus,
+.reserver-form input:focus {
+  outline: none;
+  border-color: #d97706;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+/* Ligne des deux heures côte à côte */
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Bouton de validation */
+.reserver-form button[type="submit"] {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  background-color: #d97706;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.reserver-form button[type="submit"]:hover:not(:disabled) {
+  background-color: #b45309;
+}
+
+.reserver-form button[type="submit"]:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.reserver-form button[type="submit"]:disabled {
+  background-color: #d6d3cd;
+  color: #78716c;
+  cursor: not-allowed;
+}
+
+/* Adaptation mobile : heures l'une sous l'autre sur petit écran */
+@media (max-width: 480px) {
+  .reserver-section {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .time-row {
+    grid-template-columns: 1fr;
+  }
+}

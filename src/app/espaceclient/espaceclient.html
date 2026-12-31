@@ -1,0 +1,81 @@
+<section class="espace-client-section">
+  <header class="espace-header">
+    <h1>Mon Espace Client</h1>
+    @if (auth.currentUser(); as user) {
+      <p class="welcome-text">
+        Bonjour <strong>{{ user.first_name }} {{ user.last_name }}</strong>, retrouvez ici vos réservations de tables.
+      </p>
+    }
+    <a routerLink="/table_dispo" class="btn-new-resa">+ Réserver une nouvelle table</a>
+  </header>
+
+  @if (isLoading()) {
+    <p class="loading-msg">Chargement de vos réservations...</p>
+  } @else if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  } @else {
+    <!-- SECTION 1 : RÉSERVATIONS À VENIR -->
+    <div class="resa-group">
+      <h2>Mes réservations à venir ({{ upcomingReservations().length }})</h2>
+
+      @if (upcomingReservations().length === 0) {
+        <div class="empty-state">
+          <p>Vous n'avez aucune réservation prévue pour le moment.</p>
+        </div>
+      } @else {
+        <div class="cards-grid">
+          @for (resa of upcomingReservations(); track resa.id_reservations) {
+            <article class="resa-card card-upcoming">
+              <div class="card-header">
+                <span class="table-name">{{ resa.table?.name || 'Table #' + resa.id_tables }}</span>
+                <span class="badge badge-upcoming">Confirmée</span>
+              </div>
+
+              <div class="card-body">
+                <p><strong>📅 Date :</strong> {{ resa.reservation_date | date:'dd/MM/yyyy' }}</p>
+                <p><strong>⏰ Créneau :</strong> {{ resa.time_slot_start_at }} - {{ resa.time_slot_end_at }}</p>
+                <p><strong>👥 Participants :</strong> {{ resa.participants }} joueur(s)</p>
+              </div>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn-cancel"
+                  (click)="cancelReservation(resa.id_reservations)"
+                >
+                  Annuler la réservation
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- SECTION 2 : HISTORIQUE DES RÉSERVATIONS PASSÉES -->
+    <div class="resa-group">
+      <h2>Historique de mes réservations ({{ pastReservations().length }})</h2>
+
+      @if (pastReservations().length === 0) {
+        <p class="empty-history">Aucune réservation passée.</p>
+      } @else {
+        <div class="cards-grid">
+          @for (resa of pastReservations(); track resa.id_reservations) {
+            <article class="resa-card card-past">
+              <div class="card-header">
+                <span class="table-name">{{ resa.table?.name || 'Table #' + resa.id_tables }}</span>
+                <span class="badge badge-past">Terminée</span>
+              </div>
+
+              <div class="card-body">
+                <p><strong>📅 Date :</strong> {{ resa.reservation_date | date:'dd/MM/yyyy' }}</p>
+                <p><strong>⏰ Créneau :</strong> {{ resa.time_slot_start_at }} - {{ resa.time_slot_end_at }}</p>
+                <p><strong>👥 Participants :</strong> {{ resa.participants }} joueur(s)</p>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

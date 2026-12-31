@@ -1,1 +1,47 @@
-<p>reservation works!</p>
+<section class="reserver-section">
+  <h1>Confirmer ma réservation</h1>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reserver-form">
+    <label>
+      Table souhaitée :
+      <select formControlName="id_tables">
+        <option [ngValue]="null" disabled>-- Choisir une table --</option>
+        @for (table of tables(); track table.id_tables) {
+          <option [ngValue]="table.id_tables">
+            {{ table.name }} ({{ table.capacity }} joueurs max)
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Date de réservation :
+      <input type="date" formControlName="reservation_date"/>
+    </label>
+
+    <div class="time-row">
+      <label>
+        Heure de début :
+        <input type="time" formControlName="time_slot_start_at"/>
+      </label>
+
+      <label>
+        Heure de fin :
+        <input type="time" formControlName="time_slot_end_at"/>
+      </label>
+    </div>
+
+    <label>
+      Nombre de participants :
+      <input type="number" formControlName="participants" min="1" max="12"/>
+    </label>
+
+    <button type="submit" [disabled]="reservationForm.invalid || isSubmitting()">
+      {{ isSubmitting() ? 'Enregistrement...' : 'Valider la réservation' }}
+    </button>
+  </form>
+</section>
